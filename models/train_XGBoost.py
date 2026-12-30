@@ -1,4 +1,4 @@
-import joblib
+
 from xgboost import XGBClassifier
 import pandas as pd    
 from sklearn.model_selection import train_test_split
@@ -122,34 +122,35 @@ with open("test_model_report.txt","a") as file:
     file.write(f"precision: {round(precision_score(y_test, y_pred),2)*100} %\n")
     file.write(f"Recall: {round(recall_score(y_test, y_pred),2)*100} %")
 
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.metrics import confusion_matrix
+# import matplotlib.pyplot as plt
+# import seaborn as sns
+# from sklearn.metrics import confusion_matrix
 
-cm = confusion_matrix(y_test, y_pred)
+# cm = confusion_matrix(y_test, y_pred)
 
-plt.figure(figsize=(7, 5))
+# plt.ioff()
+# plt.figure(figsize=(7, 5))
 
-sns.heatmap(
-    cm,
-    annot=True,
-    fmt="d",
-    cmap="Blues",
-    xticklabels=["Not Churn", "Churn"],
-    yticklabels=["Not Churn", "Churn"]
-)
+# sns.heatmap(
+#     cm,
+#     annot=True,
+#     fmt="d",
+#     cmap="Blues",
+#     xticklabels=["Not Churn", "Churn"],
+#     yticklabels=["Not Churn", "Churn"]
+# )
 
-plt.xlabel("Predicted Label")
-plt.ylabel("Actual Label")
-plt.title("XGBoost Confusion Matrix")
+# plt.xlabel("Predicted Label")
+# plt.ylabel("Actual Label")
+# plt.title("XGBoost Confusion Matrix")
 # plt.savefig("imgs/confusion_matrix")
-plt.show()
-# import joblib
+# plt.show()
 
-# # Save trained XGBoost model
-# joblib.dump(model, "xgboost_model.pkl")
+import joblib
+# Save trained XGBoost model 
+joblib.dump(model, "xgboost_model.pkl")
 
-# print("Model saved successfully!")
+print("Model saved successfully!")
 
 
 
